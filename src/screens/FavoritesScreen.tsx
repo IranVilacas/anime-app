@@ -1,0 +1,15 @@
+import React from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ANIME_CATALOG, type Anime } from '../data/catalog';
+import { PosterCard } from '../components/PosterCard';
+import { theme } from '../theme/theme';
+
+type Props = { favorites: string[]; onOpen: (a: Anime) => void; onToggleFavorite: (id: string) => void; onCatalog: () => void };
+export function FavoritesScreen({ favorites, onOpen, onToggleFavorite, onCatalog }: Props) {
+  const items = ANIME_CATALOG.filter(a => favorites.includes(a.id));
+  return <ScrollView contentContainerStyle={styles.page}><Text style={styles.eyebrow}>SUA LISTA</Text><Text style={styles.h1}>Favoritos</Text><Text style={styles.copy}>Salvos durante esta sessão do protótipo.</Text>
+    <View style={styles.grid}>{items.map(a => <PosterCard key={a.id} anime={a} favorite onPress={() => onOpen(a)} onToggleFavorite={() => onToggleFavorite(a.id)} />)}</View>
+    {!items.length && <View style={styles.empty}><Text style={styles.emptyTitle}>Sua lista está vazia</Text><Text style={styles.copy}>Toque no coração de um título para salvar.</Text><Pressable style={styles.primary} onPress={onCatalog}><Text style={styles.primaryText}>Explorar catálogo</Text></Pressable></View>}
+  </ScrollView>;
+}
+const styles = StyleSheet.create({ page: { padding: 18, paddingBottom: 110 }, eyebrow: { color: theme.colors.accent, fontWeight: '900', fontSize: 11, letterSpacing: 1.2 }, h1: { color: '#fff', fontSize: 34, fontWeight: '900', marginVertical: 8 }, copy: { color: theme.colors.muted, marginBottom: 18 }, grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }, empty: { alignItems: 'center', padding: 30 }, emptyTitle: { color: '#fff', fontSize: 21, fontWeight: '900', marginBottom: 8 }, primary: { backgroundColor: theme.colors.primary, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 12 }, primaryText: { color: '#fff', fontWeight: '900' } });

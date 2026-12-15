@@ -1,0 +1,73 @@
+# AniLivre — aplicativo de anime gratuito com anúncios
+
+Protótipo navegável em **React Native + Expo + TypeScript** para Android e iOS.
+
+## Proposta legal
+
+O AniLivre é um app de **descoberta**, não um serviço de streaming pirata:
+
+- catálogo e busca;
+- favoritos;
+- recomendações;
+- ficha detalhada;
+- notícias/guias originais;
+- perfil e preferências;
+- “onde assistir legalmente”, direcionando para serviços licenciados;
+- monetização com anúncios simulados e plano AdMob.
+
+Não há episódios, players, downloads, imagens protegidas ou textos copiados. Títulos, sinopses, notícias e capas do protótipo são fictícios/gerados por código.
+
+## Telas
+
+- Início com populares, recomendações e banner simulado;
+- Catálogo com busca, filtro por gênero e ordenação;
+- Detalhes com sinopse, favoritos e provedores legais demonstrativos;
+- Notícias com anúncio nativo simulado;
+- Favoritos;
+- Perfil, preferências, premiado simulado e conceito Premium sem anúncios.
+
+## Como rodar
+
+Pré-requisitos: Node.js LTS e Expo Go no celular ou emulador Android/iOS.
+
+```bash
+npm install
+npm start
+```
+
+Depois, leia o QR Code com o Expo Go ou pressione `a` para Android / `i` para iOS em ambiente compatível.
+
+Validação de tipos:
+
+```bash
+npm run typecheck
+```
+
+Export validado para Android/iOS/web e APK preview via EAS estão documentados em `docs/como-rodar-e-build.md`. O perfil `preview` do `eas.json` gera APK Android interno; iOS real exige Apple Developer.
+
+## Estrutura
+
+```text
+App.tsx
+src/
+  components/   AdSlot, PosterCard, SectionHeader
+  data/         catálogo e notícias fictícias
+  screens/      Início, Catálogo, Detalhes, Notícias, Favoritos, Perfil
+  services/     configuração e frequência de anúncios
+  theme/        cores e raios
+docs/
+  admob-e-monetizacao.md
+  legal-e-conteudo.md
+  roadmap-android-ios.md
+```
+
+## Antes de publicar
+
+1. Substituir dados fictícios por metadados licenciados/API autorizada.
+2. Confirmar disponibilidade legal por país e usar deep links oficiais.
+3. Criar contas Google Play Console, Apple Developer e AdMob.
+4. Integrar SDK de anúncios em development build, consentimento e privacidade.
+5. Publicar política de privacidade, termos, suporte e exclusão de conta.
+6. Testar acessibilidade, desempenho, classificação etária e formulários das lojas.
+
+Veja os documentos em `docs/`.

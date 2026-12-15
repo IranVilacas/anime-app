@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#090914"
+      },
+      "package": "br.com.anilivre.app"
+    },
+    "extra": {
+      "adsMode": "simulated",
+      "legalStreamingOnly": true,
+      "eas": {
+        "projectId": "23a97189-6d1f-42a2-bd19-5edde252dabb"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "br.com.anilivre.app",
+      "supportsTablet": true
+    },
+    "name": "AniLivre",
+    "orientation": "portrait",
+    "scheme": "anilivre",
+    "slug": "anime-app",
+    "owner": "iranvilacasvrs-team",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#090914"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "0.1.0",
+    "icon": "./assets/icon.png",
+    "plugins": [
+      "expo-asset"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    }
+  }
+}
