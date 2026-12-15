@@ -29,7 +29,8 @@
     "export:web": "expo export --platform web --output-dir dist-web",
     "config:check": "expo config --type public",
     "build:preview:android": "eas build --platform android --profile preview",
-    "build:preview:ios": "eas build --platform ios --profile preview"
+    "build:preview:ios": "eas build --platform ios --profile preview",
+    "test": "tsc src/services/anilist.ts tests/anilist.test.ts --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck --outDir .test-dist && node --test .test-dist/tests/anilist.test.js"
   },
   "version": "0.1.0",
   "engines": {

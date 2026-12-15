@@ -15,7 +15,7 @@ O AniLivre é um app de **descoberta**, não um serviço de streaming pirata:
 - “onde assistir legalmente”, direcionando para serviços licenciados;
 - monetização com anúncios simulados e plano AdMob.
 
-Não há episódios, players, downloads, imagens protegidas ou textos copiados. Títulos, sinopses, notícias e capas do protótipo são fictícios/gerados por código.
+Catálogo real via AniList GraphQL (metadados/capas com atribuição, app não oficial), busca/gêneros/detalhes/favoritos e fallback fictício offline. Não há episódios, players ou downloads.
 
 ## Telas
 
@@ -63,7 +63,7 @@ docs/
 
 ## Antes de publicar
 
-1. Substituir dados fictícios por metadados licenciados/API autorizada.
+1. Revisar termos AniList antes de monetizar em escala; licença comercial se receita passar de US$150/mês.
 2. Confirmar disponibilidade legal por país e usar deep links oficiais.
 3. Criar contas Google Play Console, Apple Developer e AdMob.
 4. Integrar SDK de anúncios em development build, consentimento e privacidade.

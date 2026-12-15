@@ -13,6 +13,11 @@ export type Anime = {
   symbol: string;
   legalProviders: string[];
   audio: string[];
+  imageUrl?: string;
+  bannerUrl?: string;
+  source?: 'AniList' | 'Demonstração offline';
+  sourceUrl?: string;
+  externalLinks?: { site: string; url: string; type?: string }[];
 };
 
 export const ANIME_CATALOG: Anime[] = [

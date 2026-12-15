@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mapAniListMedia, searchAnime, stripHtml } from '../src/services/anilist';
+test('maps real metadata',()=>{const a=mapAniListMedia({id:1,title:{romaji:'X',english:'Y'},seasonYear:2024,averageScore:85,popularity:10,episodes:12,status:'FINISHED',genres:['Action'],description:'<i>Oi</i><br>mundo',coverImage:{large:'https://img'},siteUrl:'https://anilist.co/anime/1',externalLinks:[{site:'Crunchyroll',url:'https://example.com',type:'STREAMING'}]});assert.equal(a?.title,'Y');assert.deepEqual(a?.genres,['Ação']);assert.equal(a?.rating,8.5);assert.equal(a?.imageUrl,'https://img');});
+test('filters adult and strips html',()=>{assert.equal(mapAniListMedia({id:2,isAdult:true,title:{romaji:'X'}}),null);assert.equal(stripHtml('<b>a</b> &amp; b'),'a & b');});
+test('search uses GraphQL variables',async()=>{let body:any;const fetcher=(async(_url:string,init:any)=>{body=JSON.parse(init.body);return {ok:true,json:async()=>({data:{Page:{media:[{id:3,title:{romaji:'Naruto'},genres:['Action']}]}}})};}) as any;const items=await searchAnime('Naruto','Ação',fetcher);assert.equal(items[0].id,'anilist-3');assert.equal(body.variables.genre,'Action');});

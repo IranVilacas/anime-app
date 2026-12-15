@@ -1,13 +1,13 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ANIME_CATALOG, type Anime } from '../data/catalog';
+import type { Anime } from '../data/catalog';
 import { PosterCard } from '../components/PosterCard';
 import { theme } from '../theme/theme';
 
-type Props = { favorites: string[]; onOpen: (a: Anime) => void; onToggleFavorite: (id: string) => void; onCatalog: () => void };
-export function FavoritesScreen({ favorites, onOpen, onToggleFavorite, onCatalog }: Props) {
-  const items = ANIME_CATALOG.filter(a => favorites.includes(a.id));
-  return <ScrollView contentContainerStyle={styles.page}><Text style={styles.eyebrow}>SUA LISTA</Text><Text style={styles.h1}>Favoritos</Text><Text style={styles.copy}>Salvos durante esta sessão do protótipo.</Text>
+type Props = { catalog: Anime[]; favorites: string[]; onOpen: (a: Anime) => void; onToggleFavorite: (id: string) => void; onCatalog: () => void };
+export function FavoritesScreen({ catalog, favorites, onOpen, onToggleFavorite, onCatalog }: Props) {
+  const items = catalog.filter(a => favorites.includes(a.id));
+  return <ScrollView contentContainerStyle={styles.page}><Text style={styles.eyebrow}>SUA LISTA</Text><Text style={styles.h1}>Favoritos</Text><Text style={styles.copy}>Salvos nesta sessão. Favoritar um título real mantém a ficha na sua lista.</Text>
     <View style={styles.grid}>{items.map(a => <PosterCard key={a.id} anime={a} favorite onPress={() => onOpen(a)} onToggleFavorite={() => onToggleFavorite(a.id)} />)}</View>
     {!items.length && <View style={styles.empty}><Text style={styles.emptyTitle}>Sua lista está vazia</Text><Text style={styles.copy}>Toque no coração de um título para salvar.</Text><Pressable style={styles.primary} onPress={onCatalog}><Text style={styles.primaryText}>Explorar catálogo</Text></Pressable></View>}
   </ScrollView>;

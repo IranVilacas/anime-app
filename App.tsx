@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { ANIME_CATALOG, type Anime } from './src/data/catalog';
@@ -8,6 +8,7 @@ import { NewsScreen } from './src/screens/NewsScreen';
 import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { DetailsScreen } from './src/screens/DetailsScreen';
+import { fetchPopularAnime } from './src/services/anilist';
 import { theme } from './src/theme/theme';
 
 type Tab = 'home' | 'catalog' | 'news' | 'favorites' | 'profile';
@@ -19,19 +20,24 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('home');
-  const [favorites, setFavorites] = useState<string[]>(['neon-ronin']);
+  const [catalog, setCatalog] = useState<Anime[]>(ANIME_CATALOG);
+  const [sourceLabel, setSourceLabel] = useState('Carregando catálogo real AniList...');
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoriteItems, setFavoriteItems] = useState<Record<string,Anime>>({});
   const [selected, setSelected] = useState<Anime | null>(null);
   const [detailsOpened, setDetailsOpened] = useState(0);
 
-  const toggleFavorite = (id: string) => setFavorites(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+  useEffect(()=>{let alive=true;fetchPopularAnime().then(items=>{if(alive&&items.length){setCatalog(items);setSourceLabel('Populares reais via AniList');}}).catch(()=>{if(alive)setSourceLabel('Offline: catálogo fictício de demonstração');});return()=>{alive=false};},[]);
+  const mergeCatalog=(items:Anime[])=>setCatalog(current=>{const map=new Map(current.map(a=>[a.id,a]));items.forEach(a=>map.set(a.id,a));return [...map.values()];});
+  const toggleFavorite = (id: string) => { const item=catalog.find(a=>a.id===id)||favoriteItems[id]; if(item) setFavoriteItems(current=>({...current,[id]:item})); setFavorites(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]); };
   const recommendations = useMemo(() => {
-    const favoriteGenres = new Set(ANIME_CATALOG.filter(a => favorites.includes(a.id)).flatMap(a => a.genres));
-    return ANIME_CATALOG.filter(a => !favorites.includes(a.id))
+    const favoriteGenres = new Set(catalog.filter(a => favorites.includes(a.id)).flatMap(a => a.genres));
+    return catalog.filter(a => !favorites.includes(a.id))
       .sort((a, b) => {
         const score = (x: Anime) => x.genres.filter(g => favoriteGenres.has(g)).length * 10 + x.popularity / 10;
         return score(b) - score(a);
       }).slice(0, 6);
-  }, [favorites]);
+  }, [favorites, catalog]);
 
   const openDetails = (anime: Anime) => {
     const next = detailsOpened + 1; setDetailsOpened(next); setSelected(anime);
@@ -46,10 +52,10 @@ export default function App() {
         <Pressable style={styles.premium} onPress={() => Alert.alert('AniLivre Premium', 'Conceito futuro: remover anúncios via compra na loja oficial.')}><Text style={styles.premiumText}>★ Premium</Text></Pressable>
       </View>
       <View style={styles.body}>
-        {tab === 'home' && <HomeScreen favorites={favorites} recommendations={recommendations} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
-        {tab === 'catalog' && <CatalogScreen favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} />}
+        {tab === 'home' && <HomeScreen catalog={catalog} sourceLabel={sourceLabel} favorites={favorites} recommendations={recommendations} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
+        {tab === 'catalog' && <CatalogScreen catalog={catalog} sourceLabel={sourceLabel} onResults={mergeCatalog} favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} />}
         {tab === 'news' && <NewsScreen />}
-        {tab === 'favorites' && <FavoritesScreen favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
+        {tab === 'favorites' && <FavoritesScreen catalog={[...catalog, ...Object.values(favoriteItems).filter(a=>!catalog.some(c=>c.id===a.id))]} favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
         {tab === 'profile' && <ProfileScreen favoritesCount={favorites.length} onRewarded={() => Alert.alert('Anúncio premiado simulado', 'Recompensa demonstrativa liberada. Em produção, usar AdMob Rewarded sempre opcional.')} />}
       </View>
       <View style={styles.bottomNav}>{TABS.map(item => (

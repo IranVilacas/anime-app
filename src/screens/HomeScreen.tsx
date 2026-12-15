@@ -1,27 +1,27 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ANIME_CATALOG, type Anime } from '../data/catalog';
+import type { Anime } from '../data/catalog';
 import { AdSlot } from '../components/AdSlot';
 import { PosterCard } from '../components/PosterCard';
 import { SectionHeader } from '../components/SectionHeader';
 import { theme } from '../theme/theme';
 
-type Props = { favorites: string[]; recommendations: Anime[]; onOpen: (a: Anime) => void; onToggleFavorite: (id: string) => void; onCatalog: () => void };
+type Props = { catalog: Anime[]; sourceLabel: string; favorites: string[]; recommendations: Anime[]; onOpen: (a: Anime) => void; onToggleFavorite: (id: string) => void; onCatalog: () => void };
 
-export function HomeScreen({ favorites, recommendations, onOpen, onToggleFavorite, onCatalog }: Props) {
-  const popular = [...ANIME_CATALOG].sort((a, b) => b.popularity - a.popularity).slice(0, 6);
+export function HomeScreen({ catalog, sourceLabel, favorites, recommendations, onOpen, onToggleFavorite, onCatalog }: Props) {
+  const popular = [...catalog].sort((a, b) => b.popularity - a.popularity).slice(0, 6);
   const grid = (items: Anime[]) => <View style={styles.grid}>{items.map(a => <PosterCard key={a.id} anime={a} favorite={favorites.includes(a.id)} onPress={() => onOpen(a)} onToggleFavorite={() => onToggleFavorite(a.id)} />)}</View>;
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.hero}>
         <Text style={styles.eyebrow}>100% LEGAL • SEM STREAMING PIRATA</Text>
         <Text style={styles.h1}>Descubra seu próximo anime favorito.</Text>
-        <Text style={styles.copy}>Catálogo, favoritos, recomendações e onde assistir somente em serviços licenciados. Grátis, sustentado por anúncios.</Text>
+        <Text style={styles.copy}>Catálogo real com metadados AniList, favoritos, recomendações e onde conferir em serviços oficiais. Grátis, sustentado por anúncios.</Text>
         <Pressable style={styles.primary} onPress={onCatalog}><Text style={styles.primaryText}>Explorar catálogo</Text></Pressable>
-        <View style={styles.stats}><Text style={styles.stat}><Text style={styles.strong}>{ANIME_CATALOG.length}</Text> títulos demo</Text><Text style={styles.stat}><Text style={styles.strong}>0</Text> episódios piratas</Text><Text style={styles.stat}><Text style={styles.strong}>Grátis</Text> com anúncios</Text></View>
+        <View style={styles.stats}><Text style={styles.stat}><Text style={styles.strong}>{catalog.length}</Text> títulos</Text><Text style={styles.stat}><Text style={styles.strong}>0</Text> episódios piratas</Text><Text style={styles.stat}><Text style={styles.strong}>Grátis</Text> com anúncios</Text></View>
       </View>
       <AdSlot format="banner" label="Banner adaptativo AdMob" />
-      <SectionHeader eyebrow="Em alta na demo" title="Populares agora" />
+      <SectionHeader eyebrow={sourceLabel} title="Populares agora" />
       {grid(popular)}
       <SectionHeader eyebrow="Para você" title="Recomendações" hint={favorites.length ? 'Baseadas nos favoritos' : 'Gêneros em destaque'} />
       {grid(recommendations)}
