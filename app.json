@@ -36,7 +36,17 @@
     ],
     "web": {
       "favicon": "./assets/favicon.png",
-      "bundler": "metro"
+      "bundler": "metro",
+      "name": "AniLivre",
+      "shortName": "AniLivre",
+      "lang": "pt-BR",
+      "themeColor": "#090914",
+      "backgroundColor": "#090914",
+      "display": "standalone",
+      "description": "Descubra animes, favorite e veja onde assistir legalmente."
+    },
+    "experiments": {
+      "baseUrl": "/anime-app"
     }
   }
 }

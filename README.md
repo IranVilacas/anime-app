@@ -1,6 +1,8 @@
 # AniLivre — aplicativo de anime gratuito com anúncios
 
-Protótipo navegável em **React Native + Expo + TypeScript** para Android e iOS.
+Protótipo navegável em **React Native + Expo + TypeScript** para Android, iOS e web/PWA.
+
+**iPhone (Safari/PWA):** https://iranvilacas.github.io/anime-app/ — abra no Safari e use Compartilhar > Adicionar à Tela de Início. Detalhes em `docs/pwa-iphone.md`.
 
 ## Proposta legal
 

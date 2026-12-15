@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { ANIME_CATALOG, type Anime } from './src/data/catalog';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -26,6 +26,14 @@ export default function App() {
   const [favoriteItems, setFavoriteItems] = useState<Record<string,Anime>>({});
   const [selected, setSelected] = useState<Anime | null>(null);
   const [detailsOpened, setDetailsOpened] = useState(0);
+  const [showInstallHint, setShowInstallHint] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof navigator === 'undefined') return;
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/.test(ua) || (ua.includes('Macintosh') && 'ontouchend' in document);
+    const standalone = (navigator as any).standalone === true || window.matchMedia?.('(display-mode: standalone)').matches;
+    if (isIOS && !standalone) setShowInstallHint(true);
+  }, []);
 
   useEffect(()=>{let alive=true;fetchPopularAnime().then(items=>{if(alive&&items.length){setCatalog(items);setSourceLabel('Populares reais via AniList');}}).catch(()=>{if(alive)setSourceLabel('Offline: catálogo fictício de demonstração');});return()=>{alive=false};},[]);
   const mergeCatalog=(items:Anime[])=>setCatalog(current=>{const map=new Map(current.map(a=>[a.id,a]));items.forEach(a=>map.set(a.id,a));return [...map.values()];});
@@ -51,6 +59,12 @@ export default function App() {
         <View style={styles.brand}><View style={styles.logo}><Text style={styles.logoText}>A</Text></View><Text style={styles.brandText}>Ani<Text style={{ color: theme.colors.accent }}>Livre</Text></Text></View>
         <Pressable style={styles.premium} onPress={() => Alert.alert('AniLivre Premium', 'Conceito futuro: remover anúncios via compra na loja oficial.')}><Text style={styles.premiumText}>★ Premium</Text></Pressable>
       </View>
+      {showInstallHint && (
+        <View style={styles.installHint}>
+          <Text style={styles.installHintText}>📱 Instale no iPhone: toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”.</Text>
+          <Pressable onPress={() => setShowInstallHint(false)} accessibilityRole="button" accessibilityLabel="Fechar aviso de instalação"><Text style={styles.installHintClose}>✕</Text></Pressable>
+        </View>
+      )}
       <View style={styles.body}>
         {tab === 'home' && <HomeScreen catalog={catalog} sourceLabel={sourceLabel} favorites={favorites} recommendations={recommendations} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
         {tab === 'catalog' && <CatalogScreen catalog={catalog} sourceLabel={sourceLabel} onResults={mergeCatalog} favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} />}
@@ -70,11 +84,14 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: theme.colors.background },
+  root: { flex: 1, backgroundColor: theme.colors.background, width: '100%', maxWidth: 640, alignSelf: 'center' },
   topbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.colors.border },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 }, logo: { width: 38, height: 38, borderRadius: 12, backgroundColor: theme.colors.primary, alignItems: 'center', justifyContent: 'center' },
   logoText: { color: '#fff', fontWeight: '900', fontSize: 20 }, brandText: { color: '#fff', fontSize: 21, fontWeight: '900' },
+  installHint: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 14, marginTop: 10, padding: 12, borderRadius: 14, backgroundColor: '#1c1c33', borderWidth: 1, borderColor: theme.colors.border },
+  installHintText: { flex: 1, color: '#fff', fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  installHintClose: { color: theme.colors.muted, fontSize: 16, fontWeight: '900', paddingHorizontal: 4 },
   premium: { borderWidth: 1, borderColor: '#f59e0b', borderRadius: 999, paddingHorizontal: 13, paddingVertical: 8 }, premiumText: { color: '#fbbf24', fontWeight: '900' },
-  body: { flex: 1 }, bottomNav: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: 'rgba(13,13,26,.97)', borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: 8, paddingBottom: 10 },
+  body: { flex: 1 }, bottomNav: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: 'rgba(13,13,26,.97)', borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: 8, paddingBottom: Platform.OS === 'web' ? ('calc(10px + env(safe-area-inset-bottom))' as any) : 10 },
   navItem: { flex: 1, alignItems: 'center', gap: 2 }, navIcon: { color: theme.colors.muted, fontSize: 19 }, navLabel: { color: theme.colors.muted, fontSize: 11, fontWeight: '700' }, navActive: { color: '#fff' },
 });
