@@ -13,7 +13,7 @@ copyFileSync('assets/icon.png', join(out, 'icons/apple-touch-icon.png'));
 copyFileSync('public/manifest.json', join(out, 'manifest.json'));
 
 writeFileSync(join(out, 'sw.js'), `
-const CACHE = 'anilivre-v1';
+const CACHE = 'anilivre-v2-scroll';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.json', './icons/icon-512.png'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
@@ -32,6 +32,14 @@ const head = `
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="AniLivre" />
+
+<style id="anilivre-scroll-fix">
+  html, body { height: 100%; height: 100dvh; margin: 0; }
+  body { overflow: hidden; overscroll-behavior-y: none; touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+  #root { display: flex; flex: 1; height: 100%; height: 100dvh; min-height: 0; overflow: hidden; }
+  /* RN Web ScrollView containers: allow vertical touch scrolling with momentum on iOS/Android */
+  #root * { -webkit-overflow-scrolling: touch; }
+</style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>

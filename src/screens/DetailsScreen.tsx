@@ -9,7 +9,7 @@ export function DetailsScreen({ anime, favorite, onClose, onToggleFavorite }: Pr
   if (!anime) return null;
   return (
     <Modal visible animationType="slide" onRequestClose={onClose}>
-      <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator keyboardShouldPersistTaps="handled">
         <Pressable style={styles.back} onPress={onClose}><Text style={styles.backText}>← Voltar</Text></Pressable>
         <View style={[styles.hero, { backgroundColor: anime.colors[0] }]}>{anime.bannerUrl||anime.imageUrl ? <Image source={{uri:anime.bannerUrl||anime.imageUrl}} style={styles.heroImage} resizeMode="cover" /> : <><View style={[styles.orb, { backgroundColor: anime.colors[1] }]} /><Text style={styles.symbol}>{anime.symbol}</Text><Text style={styles.heroTitle}>{anime.title.toUpperCase()}</Text></>}</View>
         <Text style={styles.title}>{anime.title}</Text>
@@ -31,7 +31,7 @@ export function DetailsScreen({ anime, favorite, onClose, onToggleFavorite }: Pr
   );
 }
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: theme.colors.background }, content: { padding: 18, paddingBottom: 40 },
+  page: { flex: 1, minHeight: 0, backgroundColor: theme.colors.background }, content: { flexGrow: 1, padding: 18, paddingBottom: 40 },
   back: { alignSelf: 'flex-start', backgroundColor: theme.colors.surface, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, marginBottom: 14 }, backText: { color: '#fff', fontWeight: '800' },
   hero: { height: 300, borderRadius: 28, overflow: 'hidden', padding: 22, justifyContent: 'flex-end' }, heroImage:{position:'absolute',left:0,right:0,top:0,bottom:0,width:'100%',height:'100%'}, source:{marginTop:14}, sourceText:{color:'#c4b5fd',fontWeight:'800'}, orb: { position: 'absolute', width: 220, height: 220, borderRadius: 999, right: -70, top: -70, opacity: .85 },
   symbol: { position: 'absolute', top: 62, alignSelf: 'center', color: 'rgba(255,255,255,.92)', fontSize: 64, fontWeight: '900' }, heroTitle: { color: '#fff', fontSize: 28, fontWeight: '900' },

@@ -84,7 +84,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: theme.colors.background, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  root: { flex: 1, minHeight: 0, height: '100%', maxHeight: '100%', backgroundColor: theme.colors.background, width: '100%', maxWidth: 640, alignSelf: 'center' },
   topbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.colors.border },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 }, logo: { width: 38, height: 38, borderRadius: 12, backgroundColor: theme.colors.primary, alignItems: 'center', justifyContent: 'center' },
   logoText: { color: '#fff', fontWeight: '900', fontSize: 20 }, brandText: { color: '#fff', fontSize: 21, fontWeight: '900' },
@@ -92,6 +92,6 @@ const styles = StyleSheet.create({
   installHintText: { flex: 1, color: '#fff', fontSize: 13, lineHeight: 18, fontWeight: '600' },
   installHintClose: { color: theme.colors.muted, fontSize: 16, fontWeight: '900', paddingHorizontal: 4 },
   premium: { borderWidth: 1, borderColor: '#f59e0b', borderRadius: 999, paddingHorizontal: 13, paddingVertical: 8 }, premiumText: { color: '#fbbf24', fontWeight: '900' },
-  body: { flex: 1 }, bottomNav: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: 'rgba(13,13,26,.97)', borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: 8, paddingBottom: Platform.OS === 'web' ? ('calc(10px + env(safe-area-inset-bottom))' as any) : 10 },
+  body: { flex: 1, minHeight: 0, overflow: 'hidden' }, bottomNav: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: 'rgba(13,13,26,.97)', borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: 8, paddingBottom: Platform.OS === 'web' ? ('calc(10px + env(safe-area-inset-bottom))' as any) : 10 },
   navItem: { flex: 1, alignItems: 'center', gap: 2 }, navIcon: { color: theme.colors.muted, fontSize: 19 }, navLabel: { color: theme.colors.muted, fontSize: 11, fontWeight: '700' }, navActive: { color: '#fff' },
 });

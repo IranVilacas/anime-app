@@ -12,7 +12,7 @@ export function HomeScreen({ catalog, sourceLabel, favorites, recommendations, o
   const popular = [...catalog].sort((a, b) => b.popularity - a.popularity).slice(0, 6);
   const grid = (items: Anime[]) => <View style={styles.grid}>{items.map(a => <PosterCard key={a.id} anime={a} favorite={favorites.includes(a.id)} onPress={() => onOpen(a)} onToggleFavorite={() => onToggleFavorite(a.id)} />)}</View>;
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.page} showsVerticalScrollIndicator keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
         <Text style={styles.eyebrow}>100% LEGAL • SEM STREAMING PIRATA</Text>
         <Text style={styles.h1}>Descubra seu próximo anime favorito.</Text>
@@ -30,7 +30,7 @@ export function HomeScreen({ catalog, sourceLabel, favorites, recommendations, o
   );
 }
 const styles = StyleSheet.create({
-  page: { padding: 18, paddingBottom: 110 },
+  scroll: { flex: 1, minHeight: 0 }, page: { flexGrow: 1, padding: 18, paddingBottom: 110 },
   hero: { backgroundColor: '#1b1233', borderRadius: 28, padding: 24, overflow: 'hidden' },
   eyebrow: { color: '#f9a8d4', fontWeight: '900', fontSize: 11, letterSpacing: 1.2 },
   h1: { color: '#fff', fontSize: 36, lineHeight: 40, fontWeight: '900', marginVertical: 12 },
