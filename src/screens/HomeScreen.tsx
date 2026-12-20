@@ -20,7 +20,7 @@ export function HomeScreen({ catalog, sourceLabel, favorites, recommendations, o
         <Pressable style={styles.primary} onPress={onCatalog}><Text style={styles.primaryText}>Explorar catálogo</Text></Pressable>
         <View style={styles.stats}><Text style={styles.stat}><Text style={styles.strong}>{catalog.length}</Text> títulos</Text><Text style={styles.stat}><Text style={styles.strong}>0</Text> episódios piratas</Text><Text style={styles.stat}><Text style={styles.strong}>Grátis</Text> com anúncios</Text></View>
       </View>
-      <AdSlot format="banner" label="Banner adaptativo AdMob" />
+      <AdSlot format="banner" label="Banner adaptativo" />
       <SectionHeader eyebrow={sourceLabel} title="Populares agora" />
       {grid(popular)}
       <SectionHeader eyebrow="Para você" title="Recomendações" hint={favorites.length ? 'Baseadas nos favoritos' : 'Gêneros em destaque'} />

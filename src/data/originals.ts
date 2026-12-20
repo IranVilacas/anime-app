@@ -1,34 +1,77 @@
-// Conteúdo próprio ou autorizado do AniLivre.
+// Conteúdo próprio ou autorizado do AniLivre: animes e filmes.
 // Regra: só entra aqui obra de autoria de Iran Vilacas ou de terceiros com
 // permissão/licença documentada (campo `license` obrigatório e verificável).
-// Nunca adicionar anime/episódio de terceiros sem licença — pirataria não entra.
-export type OriginalEpisode = { number: number; title: string; youtubeUrl: string };
+// Nunca adicionar anime/filme/episódio de terceiros sem licença — pirataria não entra.
+export type WorkKind = 'anime' | 'filme' | 'manga-narrado';
+
+export type OriginalItem = {
+  number: number;
+  title: string;
+  /** Link do vídeo (YouTube ou página oficial do autor). */
+  videoUrl: string;
+  /** URL de embed opcional (ex.: https://www.youtube.com/embed/ID). */
+  embedUrl?: string;
+};
+
+/** Compatibilidade: episódio é um item de obra seriada. */
+export type OriginalEpisode = OriginalItem & { youtubeUrl: string };
+
 export type OriginalWork = {
   id: string;
+  kind: WorkKind;
   title: string;
-  author: string;
+  author: string; // crédito do autor, obrigatório
   synopsis: string;
   license: string; // ex.: "Obra original do autor" ou referência da permissão
-  episodes: OriginalEpisode[];
+  /** Itens da obra: episódios (anime/série) ou o filme completo. */
+  items: OriginalItem[];
 };
+
+export const WORK_KIND_LABEL: Record<WorkKind, string> = {
+  anime: 'Anime',
+  filme: 'Filme',
+  'manga-narrado': 'Mangá narrado',
+};
+
+const yt = (number: number, title: string, id: string): OriginalItem => ({
+  number,
+  title,
+  videoUrl: `https://youtube.com/shorts/${id}`,
+  embedUrl: `https://www.youtube.com/embed/${id}`,
+});
 
 export const ORIGINALS: OriginalWork[] = [
   {
     id: 'a-primeira-porta',
+    kind: 'manga-narrado',
     title: 'A Primeira Porta',
     author: 'Iran Vilacas',
     synopsis:
       'Mangá narrado original: um rapaz atravessa uma porta misteriosa, encontra uma mulher de cabelos prateados e promete protegê-la das sombras. Novos episódios todos os dias.',
     license: 'Obra original de Iran Vilacas — vídeos do canal oficial @PesteNegracr no YouTube.',
-    episodes: [
-      { number: 1, title: 'A Primeira Porta — Ep. 1', youtubeUrl: 'https://youtube.com/shorts/IoOm_NOxFqM' },
-      { number: 2, title: 'A Primeira Porta — Ep. 2', youtubeUrl: 'https://youtube.com/shorts/UFbX-UfbekU' },
-      { number: 3, title: 'A Primeira Porta — Ep. 3', youtubeUrl: 'https://youtube.com/shorts/c9Leq_y8wDY' },
-      { number: 4, title: 'A Primeira Porta — Ep. 4', youtubeUrl: 'https://youtube.com/shorts/R3n5AfFeTd0' },
-      { number: 5, title: 'A Primeira Porta — Ep. 5', youtubeUrl: 'https://youtube.com/shorts/19fa-t0U5nw' },
-      { number: 6, title: 'A Primeira Porta — Ep. 6', youtubeUrl: 'https://youtube.com/shorts/kTXYdFH0n5g' },
+    items: [
+      yt(1, 'A Primeira Porta — Ep. 1', 'IoOm_NOxFqM'),
+      yt(2, 'A Primeira Porta — Ep. 2', 'UFbX-UfbekU'),
+      yt(3, 'A Primeira Porta — Ep. 3', 'c9Leq_y8wDY'),
+      yt(4, 'A Primeira Porta — Ep. 4', 'R3n5AfFeTd0'),
+      yt(5, 'A Primeira Porta — Ep. 5', '19fa-t0U5nw'),
+      yt(6, 'A Primeira Porta — Ep. 6', 'kTXYdFH0n5g'),
     ],
   },
-  // Para obras de terceiros autorizadas, adicionar aqui somente com
-  // permissão/licença documentada no campo `license`.
+  // Para animes/filmes de terceiros autorizados, adicionar aqui somente com
+  // permissão/licença documentada no campo `license`, crédito em `author`
+  // e `kind: 'anime'` ou `kind: 'filme'`. Exemplo de formato:
+  // {
+  //   id: 'exemplo-autorizado',
+  //   kind: 'filme',
+  //   title: 'Título do filme',
+  //   author: 'Nome do autor/estúdio',
+  //   synopsis: 'Sinopse curta.',
+  //   license: 'Permissão escrita do autor em DD/MM/AAAA para exibição no AniLivre.',
+  //   items: [{ number: 1, title: 'Filme completo', videoUrl: 'https://youtube.com/watch?v=ID', embedUrl: 'https://www.youtube.com/embed/ID' }],
+  // },
 ];
+
+export function originalsByKind(kind: WorkKind | 'todos'): OriginalWork[] {
+  return kind === 'todos' ? ORIGINALS : ORIGINALS.filter((w) => w.kind === kind);
+}
