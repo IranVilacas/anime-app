@@ -5,16 +5,17 @@ import { ANIME_CATALOG, type Anime } from './src/data/catalog';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { CatalogScreen } from './src/screens/CatalogScreen';
 import { NewsScreen } from './src/screens/NewsScreen';
+import { OriginalsScreen } from './src/screens/OriginalsScreen';
 import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { DetailsScreen } from './src/screens/DetailsScreen';
 import { fetchPopularAnime } from './src/services/anilist';
 import { theme } from './src/theme/theme';
 
-type Tab = 'home' | 'catalog' | 'news' | 'favorites' | 'profile';
+type Tab = 'home' | 'catalog' | 'originals' | 'news' | 'favorites' | 'profile';
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'home', label: 'Início', icon: '⌂' }, { id: 'catalog', label: 'Catálogo', icon: '⌕' },
-  { id: 'news', label: 'Notícias', icon: '▤' }, { id: 'favorites', label: 'Favoritos', icon: '♥' },
+  { id: 'originals', label: 'Originais', icon: '▶' }, { id: 'news', label: 'Notícias', icon: '▤' }, { id: 'favorites', label: 'Favoritos', icon: '♥' },
   { id: 'profile', label: 'Perfil', icon: '●' },
 ];
 
@@ -68,6 +69,7 @@ export default function App() {
       <View style={styles.body}>
         {tab === 'home' && <HomeScreen catalog={catalog} sourceLabel={sourceLabel} favorites={favorites} recommendations={recommendations} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
         {tab === 'catalog' && <CatalogScreen catalog={catalog} sourceLabel={sourceLabel} onResults={mergeCatalog} favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} />}
+        {tab === 'originals' && <OriginalsScreen />}
         {tab === 'news' && <NewsScreen />}
         {tab === 'favorites' && <FavoritesScreen catalog={[...catalog, ...Object.values(favoriteItems).filter(a=>!catalog.some(c=>c.id===a.id))]} favorites={favorites} onOpen={openDetails} onToggleFavorite={toggleFavorite} onCatalog={() => setTab('catalog')} />}
         {tab === 'profile' && <ProfileScreen favoritesCount={favorites.length} onRewarded={() => Alert.alert('Anúncio premiado simulado', 'Recompensa demonstrativa liberada. Em produção, usar AdMob Rewarded sempre opcional.')} />}
